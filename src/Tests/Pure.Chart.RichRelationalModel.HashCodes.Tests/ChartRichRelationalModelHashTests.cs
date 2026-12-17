@@ -54,6 +54,7 @@ public sealed record ChartRichRelationalModelHashTests
                     new RandomString(),
                     new RandomString(),
                     new RandomString(),
+                    new RandomString(),
                     new RandomString()
                 ),
             ]
@@ -85,6 +86,7 @@ public sealed record ChartRichRelationalModelHashTests
             new FakeChartSeriesRichRelationalModel(
                 new Guid(),
                 new Guid(),
+                new RandomString(),
                 new RandomString(),
                 new RandomString(),
                 new RandomString(),
@@ -145,6 +147,7 @@ public sealed record ChartRichRelationalModelHashTests
                 new RandomString(),
                 new RandomString(),
                 new RandomString(),
+                new RandomString(),
                 new RandomString()
             ),
         ];
@@ -199,6 +202,7 @@ public sealed record ChartRichRelationalModelHashTests
             new FakeChartSeriesRichRelationalModel(
                 new Guid(),
                 new Guid(),
+                new RandomString(),
                 new RandomString(),
                 new RandomString(),
                 new RandomString(),
@@ -271,6 +275,7 @@ public sealed record ChartRichRelationalModelHashTests
                 new RandomString(),
                 new RandomString(),
                 new RandomString(),
+                new RandomString(),
                 new RandomString()
             ),
         ];
@@ -325,6 +330,7 @@ public sealed record ChartRichRelationalModelHashTests
         IString legend = new RandomString();
         IString xAxisSource = new RandomString();
         IString yAxisSource = new RandomString();
+        IString seriesColor = new RandomString();
 
         IChartRichRelationalModel solid = new ChartRichRelationalModel(
             id,
@@ -343,7 +349,8 @@ public sealed record ChartRichRelationalModelHashTests
                     legend,
                     xAxisSource,
                     yAxisSource,
-                    new String("solid")
+                    new String("solid"),
+                    seriesColor
                 ),
             ]
         );
@@ -365,7 +372,8 @@ public sealed record ChartRichRelationalModelHashTests
                     legend,
                     xAxisSource,
                     yAxisSource,
-                    new String("dashed")
+                    new String("dashed"),
+                    seriesColor
                 ),
             ]
         );
@@ -373,6 +381,80 @@ public sealed record ChartRichRelationalModelHashTests
         Assert.False(
             new ChartRichRelationalModelHash(solid).SequenceEqual(
                 new ChartRichRelationalModelHash(dashed)
+            )
+        );
+    }
+
+    [Fact]
+    public void ProduceDifferentHashesForDifferentSeriesColors()
+    {
+        IGuid id = new Guid();
+        IString title = new RandomString();
+        IString description = new RandomString();
+        IGuid typeId = new Guid();
+        IChartType type = new ChartTypeRichRelationalModel(
+            new Guid(),
+            new RandomString()
+        );
+        IGuid xAxisId = new Guid();
+        IAxis xAxis = new AxisRichRelationalModel(new Guid(), new RandomString());
+        IGuid yAxisId = new Guid();
+        IAxis yAxis = new AxisRichRelationalModel(new Guid(), new RandomString());
+        IGuid seriesId = new Guid();
+        IString legend = new RandomString();
+        IString xAxisSource = new RandomString();
+        IString yAxisSource = new RandomString();
+        IString lineType = new RandomString();
+
+        IChartRichRelationalModel red = new ChartRichRelationalModel(
+            id,
+            title,
+            description,
+            typeId,
+            type,
+            xAxisId,
+            xAxis,
+            yAxisId,
+            yAxis,
+            [
+                new FakeChartSeriesRichRelationalModel(
+                    seriesId,
+                    id,
+                    legend,
+                    xAxisSource,
+                    yAxisSource,
+                    lineType,
+                    new String("#FF0000")
+                ),
+            ]
+        );
+
+        IChartRichRelationalModel blue = new ChartRichRelationalModel(
+            id,
+            title,
+            description,
+            typeId,
+            type,
+            xAxisId,
+            xAxis,
+            yAxisId,
+            yAxis,
+            [
+                new FakeChartSeriesRichRelationalModel(
+                    seriesId,
+                    id,
+                    legend,
+                    xAxisSource,
+                    yAxisSource,
+                    lineType,
+                    new String("#0000FF")
+                ),
+            ]
+        );
+
+        Assert.False(
+            new ChartRichRelationalModelHash(red).SequenceEqual(
+                new ChartRichRelationalModelHash(blue)
             )
         );
     }
