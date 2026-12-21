@@ -234,4 +234,53 @@ public sealed record AxisRichRelationalModelHashTests
 
         Assert.Equal(expectedHash, hash);
     }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AxisRichRelationalModelHash(
+                new Guid(),
+                new RandomString()
+            ).Equals(
+                new AxisRichRelationalModelHash(
+                    new Guid(),
+                    new RandomString()
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AxisRichRelationalModelHash(
+                new Guid(),
+                new RandomString()
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AxisRichRelationalModelHash(
+                new Guid(),
+                new RandomString()
+            ).GetHashCode()
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AxisRichRelationalModelHash(
+                new Guid(),
+                new RandomString()
+            ).ToString()
+        );
+    }
 }

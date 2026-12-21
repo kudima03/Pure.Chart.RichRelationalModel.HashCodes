@@ -458,4 +458,64 @@ public sealed record ChartRichRelationalModelHashTests
             )
         );
     }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartRichRelationalModelHash(CreateChart()).Equals(
+                new ChartRichRelationalModelHash(CreateChart())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartRichRelationalModelHash(CreateChart()).Equals(new object())
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartRichRelationalModelHash(CreateChart()).GetHashCode()
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartRichRelationalModelHash(CreateChart()).ToString()
+        );
+    }
+
+    private static IChartRichRelationalModel CreateChart()
+    {
+        return new ChartRichRelationalModel(
+            new Guid(),
+            new RandomString(),
+            new RandomString(),
+            new Guid(),
+            new ChartTypeRichRelationalModel(new Guid(), new RandomString()),
+            new Guid(),
+            new AxisRichRelationalModel(new Guid(), new RandomString()),
+            new Guid(),
+            new AxisRichRelationalModel(new Guid(), new RandomString()),
+            [
+                new FakeChartSeriesRichRelationalModel(
+                    new Guid(),
+                    new Guid(),
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
+            ]
+        );
+    }
 }
