@@ -6,6 +6,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** requires `Pure.HashCodes` 3.0.0 and `Pure.Chart.Model.HashCodes`
+  0.1.0-preview.4.0.0, which change every hash value. All four hash types
+  produce different bytes than before; recompute any persisted hashes.
+- **Breaking:** `AxisRichRelationalModelHash`, `ChartRichRelationalModelHash`,
+  `ChartSeriesRichRelationalModelHash` and `ChartTypeRichRelationalModelHash`
+  now throw `NotSupportedException` from `Equals`, `GetHashCode` and
+  `ToString`. Before, `GetHashCode` and `Equals` with another instance of the
+  same type threw only because the held hashes did, `Equals` with another
+  type or `null` returned `false`, and `ToString` returned the type name.
+  Compare hashes with `SequenceEqual`.
+
 ## [0.1.0-preview.4.0.0] — 2026-12-17
 
 ### Changed
