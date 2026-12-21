@@ -139,4 +139,19 @@ public sealed record ChartRichRelationalModelHash : IDeterminedHash
     {
         return GetEnumerator();
     }
+
+    public bool Equals(ChartRichRelationalModelHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

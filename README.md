@@ -22,6 +22,8 @@ Deterministic hash code implementations for chart rich relational model entities
 
 All types are `sealed record` and implement `IDeterminedHash` (which extends `IEnumerable<byte>`).
 
+`Equals`, `GetHashCode` and `ToString` throw `NotSupportedException` on every type. Compare hashes by their bytes, for example with `SequenceEqual`.
+
 ## Design Principles
 
 - **Deterministic** — identical inputs always produce identical byte sequences across processes and runtimes.
@@ -31,4 +33,5 @@ All types are `sealed record` and implement `IDeterminedHash` (which extends `IE
 ## Dependencies
 
 - [`Pure.Chart.RichRelationalModel.Abstractions`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions) — rich relational chart model interfaces
+- [`Pure.Chart.Model.HashCodes`](https://github.com/kudima03/Pure.Chart.Model.HashCodes) — hashes of the chart model types, used for a chart's type, axes and series
 - [`Pure.HashCodes`](https://github.com/kudima03/Pure.HashCodes) — deterministic, byte-enumerable hash computation

@@ -4986,4 +4986,51 @@ public sealed record ChartSeriesRichRelationalModelHashTests
             )
         );
     }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartSeriesRichRelationalModelHash(CreateSeries()).Equals(
+                new ChartSeriesRichRelationalModelHash(CreateSeries())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartSeriesRichRelationalModelHash(CreateSeries()).Equals(new object())
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartSeriesRichRelationalModelHash(CreateSeries()).GetHashCode()
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ChartSeriesRichRelationalModelHash(CreateSeries()).ToString()
+        );
+    }
+
+    private static IChartSeriesRichRelationalModel CreateSeries()
+    {
+        return new FakeChartSeriesRichRelationalModel(
+            new Guid(),
+            new Guid(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString()
+        );
+    }
 }
